@@ -1,0 +1,281 @@
+/* Estilos generales */
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Quicksand", sans-serif;
+}
+
+body {
+  padding-left: 120px;
+  color: #0d0a0b;
+  text-align: justify;
+  background-image: url("../assets/fondocarta2.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.content {
+  padding-left: 120px;
+  color: #0d0a0b;
+  text-align: justify;
+  font-weight: bold;
+}
+
+.content h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.5rem, 4vw, 6rem);
+  font-weight: 700;
+  background: -webkit-linear-gradient(0deg, #a43399, #de8927);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+  margin-bottom: 36px;
+  text-align: justify;
+  padding-left: 10px;
+}
+
+.content p {
+  font-size: clamp(0.9rem, 4vw, 1.2rem);
+  line-height: 1.6;
+  padding-right: 100px;
+}
+
+.btn {
+  background-color: #f76591;
+  background-image: linear-gradient(-180deg, #ffc16f, #f76591);
+  font-size: clamp(0.8rem, 8vw, 0.9rem);
+  font-weight: 600;
+  color: #fff;
+  width: max-content;
+  outline: 0;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 10px 20px;
+  margin-top: 26px;
+  text-align: center;
+  transform: scale(1);
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+}
+
+.btn:hover {
+  box-shadow: 0 4px 10px rgba(247, 101, 145, 0.5);
+  transform: scale(0.98);
+}
+
+.stack {
+  position: relative;
+}
+
+.card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 2rem;
+  font-family: sans-serif;
+  font-size: 10rem;
+  background-color: transparent;
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.25),
+    0 15px 20px 0 rgba(0, 0, 0, 0.125);
+  transition: transform 0.6s;
+  user-select: none;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:nth-last-child(n + 5) {
+  --x: calc(-50% + 90px);
+  transform: translate(var(--x), -50%) scale(0.85);
+  box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.01);
+}
+
+.card:nth-last-child(4) {
+  --x: calc(-50% + 60px);
+  transform: translate(var(--x), -50%) scale(0.9);
+}
+
+.card:nth-last-child(3) {
+  --x: calc(-50% + 30px);
+  transform: translate(var(--x), -50%) scale(0.95);
+}
+
+.card:nth-last-child(2) {
+  --x: calc(-50%);
+  transform: translate(var(--x), -50%) scale(1);
+}
+
+.card:nth-last-child(1) {
+  --x: calc(-50% - 30px);
+  transform: translate(var(--x), -50%) scale(1.05);
+}
+
+.card:nth-last-child(1) img {
+  box-shadow: 0 1px 5px 5px rgba(255, 193, 111, 0.5);
+}
+
+.swap {
+  animation: swap 1.3s ease-out forwards;
+}
+
+@keyframes swap {
+  30% {
+    transform: translate(calc(var(--x) - 250px), -50%) scale(0.85) rotate(-5deg)
+      rotateY(65deg);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translate(calc(var(--x) - 30px), -50%) scale(0.5);
+    z-index: -1;
+  }
+}
+
+/* Media query para laptops (ancho máximo de 1200px) */
+@media (max-width: 1200px) {
+  body {
+    padding-left: 80px; /* Reduce el padding lateral */
+  }
+
+  .content {
+    padding-left: 80px;
+  }
+
+  .content p {
+    padding-right: 40px; /* Reduce el padding del texto */
+  }
+
+  .card {
+    width: 250px; /* Reduce el ancho de la tarjeta */
+    height: 380px; /* Reduce la altura de la tarjeta */
+  }
+
+  @keyframes swap {
+    30% {
+      transform: translate(calc(var(--x) - 200px), -50%) scale(0.85)
+        rotate(-5deg) rotateY(65deg);
+    }
+
+    100% {
+      transform: translate(calc(var(--x) - 30px), -50%) scale(0.5);
+      z-index: -1;
+    }
+  }
+}
+
+/* Media query para tablets (ancho máximo de 1050px) */
+@media (max-width: 1050px) {
+  body {
+    padding-left: 60px; /* Reduce aún más el padding lateral */
+  }
+
+  .content {
+    padding-left: 60px;
+  }
+
+  .content p {
+    line-height: 1.5; /* Ajusta el espaciado entre líneas */
+  }
+
+  .card {
+    width: 220px; /* Reduce el ancho de la tarjeta */
+    height: 350px; /* Reduce la altura de la tarjeta */
+  }
+
+  @keyframes swap {
+    30% {
+      transform: translate(calc(var(--x) - 150px), -50%) scale(0.85)
+        rotate(-5deg) rotateY(65deg);
+    }
+
+    100% {
+      transform: translate(calc(var(--x) - 30px), -50%) scale(0.5);
+      z-index: -1;
+    }
+  }
+}
+
+/* Media query para dispositivos más pequeños (ancho máximo de 990px) */
+@media (max-width: 990px) {
+  .content p {
+    padding-right: 0; /* Elimina el padding derecho del texto */
+  }
+
+  .card {
+    width: 200px; /* Reduce el ancho de la tarjeta */
+    height: 300px; /* Reduce la altura de la tarjeta */
+  }
+}
+
+/* Media query para dispositivos aún más pequeños (ancho máximo de 950px) */
+@media (max-width: 950px) {
+  main {
+    grid-template-columns: 1fr; /* Cambia el diseño a una sola columna */
+    grid-template-rows: auto auto;
+    place-items: center;
+  }
+
+  .stack {
+    order: 1;
+    padding-top: 300px; /* Añade padding en la parte superior */
+  }
+
+  .content {
+    order: 2;
+    padding: 0 20px; /* Añade padding lateral */
+    text-align: justify;
+  }
+}
+
+/* Media query para dispositivos móviles (ancho máximo de 650px) */
+@media (max-width: 650px) {
+  main {
+    grid-template-rows: auto auto;
+  }
+
+  .content {
+    padding: 0 20px; /* Añade padding lateral */
+  }
+
+  .content h1 {
+    padding-left: 0;
+    text-align: center; /* Centra el título */
+  }
+
+  .btn {
+    padding: 8px 16px; /* Reduce el padding del botón */
+  }
+
+  .card {
+    width: 180px; /* Reduce el ancho de la tarjeta */
+    height: 260px; /* Reduce la altura de la tarjeta */
+  }
+}

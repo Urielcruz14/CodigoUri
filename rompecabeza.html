@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rompecabezas</title>
+  <link rel="stylesheet" href="styles/style-rompecabeza.css">
+</head>
+<body>
+  <div class="controls">
+    <input type="file" id="fileInput" accept="image/*">
+    <select id="gridSize" class="color">
+      <option value="3">3 x 3</option>
+      <option value="4" selected>4 x 4</option>
+      <option value="5">5 x 5</option>
+      <option value="6">6 x 6</option>
+    </select>
+    <button id="shuffleBtn">Mezclar</button>
+    <button id="solveBtn">Resolver</button>
+   <a href="index.html" id="VolverBtn" class="button">Inicio</a>
+  </div>
+
+  <div class="game">
+    <div id="board" class="board"></div>
+    <div class="preview">
+      <h3>Imagen de referencia</h3>
+      <img id="previewImg" src="" alt="Referencia">
+    </div>
+  </div>
+
+  <div id="message" class="message">🎉 ¡Felicidades, lo resolviste! 🎉</div>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="js/script-rompecabeza.js"></script>
+</body>
+</html>
